@@ -1,0 +1,7 @@
+/vendor/
+/node_modules/
+/logs/*
+!/logs/.gitkeep
+/.env
+/.agents/
+/cleanup.bat
