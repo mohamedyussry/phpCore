@@ -2,7 +2,7 @@
 
 return [
     'host' => 'localhost',
-    'dbname' => 'taager_clone',
+    'dbname' => 'food',
     'user' => 'root',
     'password' => '',
     'charset' => 'utf8mb4'

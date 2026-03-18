@@ -1,144 +1,180 @@
 <style>
-    .welcome-card {
-        background: #fff;
+    .dashboard-header {
+        margin-bottom: 30px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 5px;
+    }
+
+    .dashboard-header p {
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+
+    /* Grid Layout */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+
+    @media (max-width: 1200px) {
+        .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+        .dashboard-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Modern Stats Card */
+    .stat-card {
+        background: white;
+        padding: 25px;
+        border-radius: var(--radius);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        border: 1px solid #f1f5f9;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stat-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .stat-icon-box {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+
+    .stat-header .trend {
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 4px 10px;
         border-radius: 20px;
+    }
+
+    .trend.up { background: #ecfdf5; color: #10b981; }
+    .trend.down { background: #fef2f2; color: #ef4444; }
+
+    .stat-content .value {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--text-main);
+        display: block;
+    }
+
+    .stat-content .label {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        font-weight: 600;
+    }
+
+    /* Colors */
+    .bg-indigo { background: rgba(99, 102, 241, 0.1); color: #6366f1; }
+    .bg-emerald { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+    .bg-amber { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+    .bg-rose { background: rgba(244, 63, 94, 0.1); color: #f43f5e; }
+
+    /* Welcome Banner */
+    .welcome-banner {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
         padding: 40px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        border-radius: var(--radius);
+        color: white;
+        margin-bottom: 30px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 30px;
-        border-left: 5px solid var(--primary);
-        animation: slideUp 0.5s ease;
+        position: relative;
+        overflow: hidden;
     }
 
-    .welcome-text h1 {
-        color: var(--text-color);
+    .welcome-banner::after {
+        content: '';
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+    }
+
+    .welcome-banner h2 {
         font-size: 2rem;
         font-weight: 800;
         margin-bottom: 10px;
     }
 
-    .welcome-text p {
-        color: var(--muted-text);
+    .welcome-banner p {
         font-size: 1.1rem;
+        opacity: 0.9;
+        max-width: 500px;
     }
 
-    .welcome-image img {
-        width: 150px;
-        opacity: 0.8;
-    }
-
-    .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 25px;
-    }
-
-    .stat-card {
-        background: #fff;
-        padding: 30px;
-        border-radius: 20px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-        display: flex;
-        align-items: center;
-        gap: 20px;
+    .btn-white {
+        background: white;
+        color: var(--primary);
+        padding: 12px 25px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        margin-top: 20px;
+        display: inline-block;
         transition: 0.3s;
-        animation: fadeIn 0.8s ease;
     }
 
-    .stat-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 15px 35px rgba(0,0,0,0.08);
-    }
-
-    .stat-icon {
-        width: 60px;
-        height: 60px;
-        border-radius: 15px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.5rem;
-    }
-
-    .stat-icon.primary { background: rgba(67, 97, 238, 0.1); color: var(--primary); }
-    .stat-icon.success { background: rgba(76, 201, 240, 0.1); color: var(--success); }
-    .stat-icon.warning { background: rgba(247, 37, 133, 0.1); color: var(--warning); }
-    .stat-icon.info { background: rgba(72, 149, 239, 0.1); color: var(--info); }
-
-    .stat-info .stat-title {
-        color: var(--muted-text);
-        font-size: 1rem;
-        font-weight: 600;
-        margin-bottom: 5px;
-    }
-
-    .stat-info .stat-value {
-        color: var(--text-color);
-        font-size: 1.8rem;
-        font-weight: 800;
-    }
-
-    @keyframes slideUp {
-        0% { transform: translateY(20px); opacity: 0; }
-        100% { transform: translateY(0); opacity: 1; }
-    }
-
-    @keyframes fadeIn {
-        0% { opacity: 0; }
-        100% { opacity: 1; }
+    .btn-white:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
     }
 </style>
 
-<div class="welcome-card">
-    <div class="welcome-text">
-        <h1>مرحباً بعودتك، <?= htmlspecialchars($user['name'] ?? 'أيها المدير') ?>! 👋</h1>
-        <p>هذه هي لوحة تحكم إطار العمل الجديد الخاص بك. نظيفة، أنيقة، وجاهزة للانطلاق.</p>
+<div class="dashboard-header">
+    <h1>مرحباً بك في لوحة القيادة 🚀</h1>
+    <p>إليك ملخص سريع لإحصائيات المستخدمين اليوم.</p>
+</div>
+
+<div class="welcome-banner">
+    <div>
+        <h2>أهلاً، <?= htmlspecialchars($user['name'] ?? 'المدير') ?>!</h2>
+        <p>يمكنك الآن إدارة جميع المستخدمين، إضافة أعضاء جدد، وتعديل صلاحياتهم من مكان واحد بكل سهولة.</p>
+        <a href="<?= BASE_URL ?>/admin/users" class="btn-white">إدارة المستخدمين الآن</a>
     </div>
-    <div class="welcome-image">
-        <i class="fas fa-rocket fa-5x" style="color: var(--primary);"></i>
+    <div class="d-none d-md-block">
+        <i class="fas fa-users-cog fa-5x opacity-50"></i>
     </div>
 </div>
 
-<div class="stats-grid">
+<div class="dashboard-grid">
     <div class="stat-card">
-        <div class="stat-icon primary">
-            <i class="fas fa-users"></i>
+        <div class="stat-header">
+            <div class="stat-icon-box bg-indigo">
+                <i class="fas fa-users"></i>
+            </div>
+            <span class="trend up"><i class="fas fa-arrow-up"></i> نشط</span>
         </div>
-        <div class="stat-info">
-            <div class="stat-title">إجمالي المستخدمين</div>
-            <div class="stat-value">١،٢٥٤</div>
-        </div>
-    </div>
-    
-    <div class="stat-card">
-        <div class="stat-icon success">
-            <i class="fas fa-box-open"></i>
-        </div>
-        <div class="stat-info">
-            <div class="stat-title">منتجات نشطة</div>
-            <div class="stat-value">٣٤٢</div>
-        </div>
-    </div>
-    
-    <div class="stat-card">
-        <div class="stat-icon warning">
-            <i class="fas fa-bell"></i>
-        </div>
-        <div class="stat-info">
-            <div class="stat-title">الإشعارات الجديدة</div>
-            <div class="stat-value">١٢</div>
-        </div>
-    </div>
-    
-    <div class="stat-card">
-        <div class="stat-icon info">
-            <i class="fas fa-dollar-sign"></i>
-        </div>
-        <div class="stat-info">
-            <div class="stat-title">أرباح اليوم</div>
-            <div class="stat-value">$١،٤٥٠</div>
+        <div class="stat-content">
+            <span class="value">١,٢٤٠</span>
+            <span class="label">إجمالي المستخدمين</span>
         </div>
     </div>
 </div>

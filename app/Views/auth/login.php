@@ -169,7 +169,14 @@
             </div>
         <?php endif; ?>
 
-        <form action="/login" method="POST">
+        <?php if (!empty($success)): ?>
+            <div style="background: rgba(40, 167, 69, 0.2); border-left: 4px solid #28a745; padding: 15px; margin-bottom: 20px; border-radius: 5px; font-size: 0.9em; text-align: center;">
+                <?= htmlspecialchars($success) ?>
+            </div>
+        <?php endif; ?>
+
+        <form action="<?= BASE_URL ?>/login" method="POST">
+            <input type="hidden" name="csrf_token" value="<?= \Core\Session::csrf() ?>">
             <div class="input-group">
                 <input type="email" name="email" placeholder="البريد الإلكتروني" required>
             </div>

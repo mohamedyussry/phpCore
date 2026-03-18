@@ -52,4 +52,14 @@ class Model {
         $stmt = $this->db->prepare("DELETE FROM {$this->table} WHERE id = ?");
         return $stmt->execute([$id]);
     }
+
+    public function where($column, $value) {
+        $stmt = $this->db->prepare("SELECT * FROM {$this->table} WHERE $column = ?");
+        $stmt->execute([$value]);
+        return $stmt->fetchAll();
+    }
+
+    public function getDb() {
+        return $this->db;
+    }
 }

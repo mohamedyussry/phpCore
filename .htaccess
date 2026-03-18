@@ -1,10 +1,5 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    
-    # إذا طلب المستخدم ملفاً موجوداً في مجلد public، اتركه يمر
-    RewriteRule ^public/(.*)$ public/$1 [L,NC]
-
-    # لأي طلب آخر، قم بتحويله داخلياً إلى مجلد public
-    # هذا سيجعل ملفات الـ CSS والـ JS تعمل كما لو كانت في المجلد الرئيسي
+    RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>

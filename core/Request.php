@@ -8,11 +8,16 @@ class Request {
         
         // الحصول على مسار المجلد الذي يحتوي على المشروع (مثلاً /dropshipping)
         // سنعتمد على أن المشروع في مجلد فرعي داخل htdocs
-        $scriptName = $_SERVER['SCRIPT_NAME']; // سيكون /dropshipping/public/index.php أو /dropshipping/index.php
-        $baseDir = str_replace('\\', '/', dirname(dirname($scriptName)));
+        $scriptName = $_SERVER['SCRIPT_NAME'];
+        $baseDir = dirname($scriptName);
+        if (basename($baseDir) === 'public') {
+            $baseDir = dirname($baseDir);
+        }
+        $baseDir = str_replace('\\', '/', $baseDir);
+        $baseDir = rtrim($baseDir, '/');
         
         // إزالة الجزء الخاص بالمجلد الفرعي من بداية الرابط
-        if ($baseDir !== '/' && strpos($path, $baseDir) === 0) {
+        if (!empty($baseDir) && strpos($path, $baseDir) === 0) {
             $path = substr($path, strlen($baseDir));
         }
 

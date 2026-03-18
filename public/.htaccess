@@ -1,10 +1,10 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # منع التوجيه إذا كان الملف أو المجلد موجوداً فعلياً (مثل ملفات الـ CSS)
+    # If the requested filename is not an existing file or directory
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
 
-    # توجيه الباقي لملف index.php
-    RewriteRule ^ index.php [L,QSA]
+    # Rewrite all requests to index.php
+    RewriteRule ^(.*)$ index.php [L,QSA]
 </IfModule>
